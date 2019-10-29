@@ -106,4 +106,16 @@ The focus of "pluc" is a little bit different:
  generates code to connect those signals to the PLU subsystem.
  * The generated code will  setup GPIOs of the LPC804 as input and output, depending on the provided Boolean logic.
  
+ ## License
+ 
+"pluc" is avialable under [GPL 2.0](https://www.gnu.org/licenses/gpl-2.0.html). 
+
+"pluc" is based on DGC. The original version of [DGC](https://sourceforge.net/projects/dgc/) 
+was hosted on sourceforge. An [updated version](https://github.com/olikraus/dgc) is available 
+on github.  I have kept all the copyright information in all files as much as possuble,
+but added missing copyrights wherever required. To avoid any mixture the complete
+"pluc" source code is now available under GPL 2.0.
+
+
+
  
