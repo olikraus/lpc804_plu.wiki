@@ -96,8 +96,8 @@ available from NXP. Highlights include:
  * Timing analysis
  * Schematic entry for Boolean circuits.
 
-It is not the intention of "pluc" to replace the NXP PLU configuration tool, but here are 
-differences:
+It is not the intention of "pluc" to replace the NXP PLU configuration tool. 
+The focus of "pluc" is a little bit different:
 
  * "pluc" is a pure C program, it runs on Linux and Windows.
  * "pluc" is a commandline tool and can be integrated easily into any build tool chain.
