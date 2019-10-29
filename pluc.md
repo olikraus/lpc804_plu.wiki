@@ -30,5 +30,60 @@ a Boolean logic or a state machine. This is where "pluc" (PLU compiler)  will he
 
 ### pluc example
 
+This is a simple example for "pluc":
 
+```
+./pluc 'PIO0_15 <= PIO0_1 & PIO0_10'
+```
 
+The Boolean function (a simple "and" operation) is provided directly as 
+part of the "pluc" command. "pluc" will output the setup code for the LPC804 PLU
+initialization:
+
+```
+void plu(void)
+{
+	*(uint32_t *)0x40048084UL |= (1UL<<5);   /* Enable PLU Clock */
+	*(uint32_t *)0x4004808CUL &= ~(1UL<<5);   /* Reset PLU */
+	*(uint32_t *)0x4004808CUL |= (1UL<<5);   /* Clear Reset PLU */
+	*(uint32_t *)0x40048080UL |= (1UL<<6);   /* Enable GPIO0 Clock */
+	*(uint32_t *)0x40048080UL |= (1UL<<7);   /* Enable SWM Clock */
+	*(uint32_t *)0x40048080UL |= (1UL<<18);   /* Enable IOCON Clock */
+	*(uint32_t *)0x4004402cUL &= ~(3UL<<3);    /* PIO0_1 IOCON: Clear mode */
+	*(uint32_t *)0x4004402cUL |= (2UL<<3);    /* PIO0_1 IOCON: Enable pull-up */
+	*(uint32_t *)0xA0002400UL |= (1UL<<1);    /* PIO0_1 GPIO DIRCLRP: Setup as input */
+	*(uint32_t *)0x40044020UL &= ~(3UL<<3);    /* PIO0_10 IOCON: Clear mode */
+	*(uint32_t *)0x40044020UL |= (2UL<<3);    /* PIO0_10 IOCON: Enable pull-up */
+	*(uint32_t *)0xA0002400UL |= (1UL<<10);    /* PIO0_10 GPIO DIRCLRP: Setup as input */
+	*(uint32_t *)0xA0002380UL |= (1UL<<15);    /* PIO0_15 GPIO DIRSETP: Setup as output */
+	*(uint32_t *)0x40044028UL &= ~(3UL<<3);    /* PIO0_15 IOCON: Clear mode, deactivate any pull-up/pulldown */
+	/* LUT 4 Config Value */
+	/* PIO0_1 PIO0_10|PIO0_15 */
+	/* 11|1 */
+	*(uint32_t *)0x40028810 = 0x00000008UL; /*PLU*/
+	/* PIO0_1 --> PLUINPUT1 */
+	*(uint32_t *)0x4000c180 &= ~0x0000000cUL; *(uint32_t *)0x4000c180 |= 0x00000000UL; /*SWM*/
+	/* PIO0_10 --> PLUINPUT2 */
+	*(uint32_t *)0x4000c180 &= ~0x00000030UL; *(uint32_t *)0x4000c180 |= 0x00000010UL; /*SWM*/
+	/* PLUOUT1 --> PIO0_15 */
+	*(uint32_t *)0x4000c180 &= ~0x0000c000UL; *(uint32_t *)0x4000c180 |= 0x00004000UL; /*SWM*/
+	/* PLUINPUT1 --> LUT4_INP0 */
+	*(uint32_t *)0x40028080 = 0x00000001UL; /*PLU*/
+	/* PLUINPUT2 --> LUT4_INP1 */
+	*(uint32_t *)0x40028084 = 0x00000002UL; /*PLU*/
+	/* LUT4 --> PLUOUT1 */
+	*(uint32_t *)0x40028c04 = 0x00000004UL; /*PLU*/
+}
+```
+
+The generated C code includes the following steps:
+  
+  1. Enable clock for all required LPC subsystems
+  2. Optionally perform a reset of these subsystems
+  3. Setup all the GPIOs used in the provided Boolean logic
+  4. Setup PLU 
+  
+The C code can be included into any project and the PLU setup is done just by calling the
+function `plu()`.
+
+  
