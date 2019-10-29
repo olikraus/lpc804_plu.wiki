@@ -104,6 +104,6 @@ differences:
  * Support for state machines, including state minimization and Boolean logic minimization.
  * "pluc" knows the internal signal names for the LPC804 controller and automatically.
  generates code to connect those signals to the PLU subsystem.
- * GPIOs of the LPC804 are setup as input and output, depending on the provided Boolean logic.
+ * The generated code will  setup GPIOs of the LPC804 as input and output, depending on the provided Boolean logic.
  
  
