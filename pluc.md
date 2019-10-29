@@ -28,7 +28,7 @@ a Boolean logic or a state machine. This is where "pluc" (PLU compiler)  will he
  2. Boolean logic syntheses, simplification and mapping on into the PLU subsystem
  3. Write C code with all the required commands to setup the PLU subsystem in an NXP LPC804 microcontroller. 
 
-### pluc example
+### pluc Example
 
 This is a simple example for "pluc":
 
@@ -36,8 +36,8 @@ This is a simple example for "pluc":
 ./pluc 'PIO0_15 <= PIO0_1 & PIO0_10'
 ```
 
-The Boolean function (a simple "and" operation) is provided directly as 
-part of the "pluc" command. "pluc" will output the setup code for the LPC804 PLU
+The Boolean function (a simple "and" operation in this case) is provided directly as 
+part of the "pluc" arguments. "pluc" will output the setup code for the LPC804 PLU
 initialization:
 
 ```
@@ -86,4 +86,24 @@ The generated C code includes the following steps:
 The C code can be included into any project and the PLU setup is done just by calling the
 function `plu()`.
 
-  
+### pluc and the NXP PLU Configuration Tool
+
+There is an excellent [PLU configuration tool](https://community.nxp.com/docs/DOC-341656)
+available from NXP. Highlights include:
+
+ * Graphical user interface
+ * Interactive generatio of C code
+ * Timing analysis
+ * Schematic entry for Boolean circuits.
+
+It is not the intention of "pluc" to replace the NXP PLU configuration tool, but here are 
+differences:
+
+ * "pluc" is a pure C program, it runs on Linux and Windows.
+ * "pluc" is a commandline tool and can be integrated easily into any build tool chain.
+ * Support for state machines, including state minimization and Boolean logic minimization.
+ * "pluc" knows the internal signal names for the LPC804 controller and automatically.
+ generates code to connect those signals to the PLU subsystem.
+ * GPIOs of the LPC804 are setup as input and output, depending on the provided Boolean logic.
+ 
+ 
