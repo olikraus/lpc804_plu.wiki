@@ -133,6 +133,8 @@ input file formats are supported and described below:
 "pluc" will select the  file format import based on the file extension. Other
 file extensions may work due to the build-in autodetection, but should be avoided.
 
+One or more files in any combination can be used as arguments to "pluc".
+
 As a special option, the `.bex` syntax is accepted directly as commandline argument:
 
 ```
