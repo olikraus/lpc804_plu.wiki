@@ -112,9 +112,59 @@ The focus of "pluc" is a little bit different:
 
 "pluc" is based on DGC. The original version of [DGC](https://sourceforge.net/projects/dgc/) 
 was hosted on sourceforge. An [updated version](https://github.com/olikraus/dgc) is available 
-on github.  I have kept all the copyright information in all files as much as possuble,
-but added missing copyrights wherever required. To avoid any mixture the complete
+on github.  I have kept all the copyright information in all files as much as possible in their
+original state,
+but I added missing copyrights wherever required. To avoid any mixture the complete
 "pluc" source code is now available under GPL 2.0.
+
+
+## Usage
+
+### PLUC input files
+
+"pluc" accepts several commandline options and input files. The following
+input file formats are supported and described below:
+
+ * `.pla`: Sum of product description of one or more Boolean functions.
+ * `.bex`: List of Boolean functions, given as usual mathematical expressions.
+ * `.kiss`: State machine description, similar to the `.pla` format.
+ * `.bms`: Burst Mode Specification, which is a special format for state machines.
+ 
+"pluc" will select the  file format import based on the file extension. Other
+file extensions may work, but should be avoided.
+
+### PLUC options
+
+ * `-oc <outputfile>`: Specifies the filename for the generated C code. The generated code
+will be written to `stdout` if this option is not provided.
+ * `-fn <c-function-name>`: The setup code is implemented as a C function. The name
+of the C functions defaults to "plu" and can be changed with this option. 
+ * `-clkdiv <number>`: For state machines "pluc" will also setup the
+clock for the flip flops. This option specifies the value for the clock division register. Range is 1 to 255.
+ * `-lposc`: Selects the low power oscillator (1 MHz) for a state machine instead of the main system clock (12/15MHz).
+ * `-xrst`: By default, the generated code will only reset the PLU subsystem.
+This option will generate code to reset all LPC subsystems which are affected by the setup code.  
+ * `-mis`: Activates the internal state minization algorithm. The LPC PLU includes 
+four flip flops. This means that at only up to 16 states can be used. 
+If a `.kiss` or `.bms`  specification contains 17 or more states, then this option
+may reduce the number of states so that the design still fits into the PLU.
+ * `-listkeywords`: "pluc" knows how to connect the internal LPC804 signals from and to PLU.
+For this purpose, the exact signal name needs to be provided. Unfortunately sometimes
+different names had been used in the NXP system code and datasheet for the same signal.
+This command will list the internal signal names accepted by "pluc". Example: The name
+for the analog comparator in "pluc" is "COMP0_OUT". The same name is used in "swm.h" 
+but additionally "ACOMP" is introduced. LPC804 user manual calls the
+same signal "COMP0_OUT_O" and "ACMP_O".
+
+
+## Supported File Formats
+
+### PLA
+
+ * PLA = programmable logic array 
+ * Also known as ["espresso" file format](http://www.ecs.umass.edu/ece/labs/vlsicad/ece667/links/espresso.5.html)
+ * Boolean functions are described as [sum of product/canonical disjunctive normal form](https://en.wikipedia.org/wiki/Canonical_normal_form) expressions.
+ 
 
 
 
