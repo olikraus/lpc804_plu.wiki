@@ -185,8 +185,8 @@ Supported commands are:
 of input varliables is also derived from the list of input signals (`.ilb` command)
  * `.o <number>`: Number of output variables. This command is optional: The number
 of output varliables is also derived from the list of output signals (`.ob` command)
- * `.ilb <name1> <name2> ...': List of space separated input signal names
- * `.ob <name1> <name2> ...': List of space separated output signal names
+ * `.ilb <name1> <name2> ...`: List of space separated input signal names
+ * `.ob <name1> <name2> ...`: List of space separated output signal names
  
 Note: Each command (e.g. ".ilb" **must** be followed by a space (ASCII 32).
 
