@@ -125,13 +125,21 @@ but I added missing copyrights wherever required. To avoid any mixture the compl
 "pluc" accepts several commandline options and input files. The following
 input file formats are supported and described below:
 
- * `.pla`: Sum of product description of one or more Boolean functions.
  * `.bex`: List of Boolean functions, given as usual mathematical expressions.
- * `.kiss`: State machine description, similar to the `.pla` format.
+ * `.pla`: Sum of product description of one or more Boolean functions.
  * `.bms`: Burst Mode Specification, which is a special format for state machines.
+ * `.kiss`: State machine description, similar to the `.pla` format.
  
 "pluc" will select the  file format import based on the file extension. Other
-file extensions may work, but should be avoided.
+file extensions may work due to the build-in autodetection, but should be avoided.
+
+As a special option, the `.bex` syntax is accepted directly as commandline argument:
+
+```
+./pluc 'PIO0_15 <= PIO0_1 & PIO0_10'
+```
+
+
 
 ### PLUC options
 
@@ -161,11 +169,68 @@ same signal "COMP0_OUT_O" and "ACMP_O".
 
 ### PLA
 
- * PLA = programmable logic array 
+ * Describes one or more Boolean functions
+ * PLA = programmable logic array
  * Also known as ["espresso" file format](http://www.ecs.umass.edu/ece/labs/vlsicad/ece667/links/espresso.5.html)
  * Boolean functions are described as [sum of product/canonical disjunctive normal form](https://en.wikipedia.org/wiki/Canonical_normal_form) expressions.
+ * PLA format is difficult to read, better use the `.bex` format (see below)
  
+In the `.pla` format each line in the `.pla` file is either
+ * a command, intruduced by a `.` (dot),
+ * a comment introduced by `#` or
+ * contributes to the Boolean functions.
 
+Supported commands are:
+ * `.i <number>`: Number of input variables. This command is optional: The number
+of input varliables is also derived from the list of input signals (`.ilb` command)
+ * `.o <number>`: Number of output variables. This command is optional: The number
+of output varliables is also derived from the list of output signals (`.ob` command)
+ * `.ilb <name1> <name2> ...': List of space separated input signal names
+ * `.ob <name1> <name2> ...': List of space separated output signal names
+ 
+Note: Each command (e.g. ".ilb" **must** be followed by a space (ASCII 32).
 
+Each line of the Boolean functions has two parts:
+ * The first part descibes a minterm (logical "and" connection of input signals),
+ * the second part (separated by a space or pipe symbol) assignes the minterm to one ore more functions.
+ 
+A minterm is written as a sequence of `0`, `1` or `-` chars. Each char corresponds
+to a signal name of the `.ilb` command. 
+ * `0`: Signal has to be inverted.
+ * `1`: Signal  is just used.
+ * `-`: Signal is not used in the minterm.
+
+Example:
+```
+.ilb a b c
+.ob x y
+
+01-  10
+```
+
+The sequence `01-` describes the expression: `!a & b` ('!' means logical "not" and
+`&` means logical "and"). 
+
+A minterm is assigned to an ouput function if there is a `1` for the corresponding
+output signal. In the above example output signal `x` is `!a & b` and output signal `y`
+is not specified.
+
+More complex example:
+```
+.ilb a b c
+.ob x y
+
+01-  10
+1-1  11
+```
+
+The minterms of multiple lines for the Boolean functions are connected via logical "or" (`|`):
+
+```
+x = (!a & b) | (a & c)
+y = a & c
+```
+
+More examples are available [here](https://github.com/olikraus/dgc/blob/master/examples/example.pla).
 
  
