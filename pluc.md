@@ -186,7 +186,7 @@ The following operators are allowed:
 |----------|----------|
 | `<=`| Assign an expression to a signal |
 | `&` | logical and operation | 
-| `|` | logical or operation | 
+| `\|` | logical or operation | 
 | `!` | logical not operation | 
 
 Use the `#` char to introduce a comment until end of the current line (line comment):
@@ -213,7 +213,7 @@ with a valid expression.
 Resolving unknown files will also work across multiple files: Unknown signals can be
 interoduced in a `.kiss` file, but are resolved in a `.bex` file (see the 
 [step up converter](https://github.com/olikraus/lpc804_plu/tree/master/lpc804/plu_step_up)
-as an example)
+as an example).
 
 
 
