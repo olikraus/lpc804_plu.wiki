@@ -215,7 +215,13 @@ interoduced in a `.kiss` file, but are resolved in a `.bex` file (see the
 [step up converter](https://github.com/olikraus/lpc804_plu/tree/master/lpc804/plu_step_up)
 as an example).
 
+The `.bex` specification can be used without file directly as command line arguments:
 
+```
+./pluc 'PIO0_15 <= abc; abc <= !PIO0_2;'
+```
+
+It might depend on the operating system whether to use single or double quotes.
 
 
 ### PLA
