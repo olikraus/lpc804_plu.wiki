@@ -223,6 +223,45 @@ The `.bex` specification can be used without file directly as command line argum
 
 It might depend on the operating system whether to use single or double quotes.
 
+The `.bex` syntax can be used to specify routing between signals:
+
+ 1. Internal signal from/to GPIO: `PIO0_15 <= COMP0_OUT;`
+ 2. GPIO to GPIO: `PIO0_15 <= PIO0_2;`
+ 3. Between internal signals: `PLU_CLKIN <= CLKOUT;`
+ 
+ The first case will be implemented by using the LPC SWM subsystem.
+ 
+ The second case is more complicated. For any GPIO to GPIO assignment
+ (e.g. `PIO0_15 <= PIO0_2;`),
+ "pluc" will use a LUT of the PLU to carry out the routing (if possible).
+
+It is also possible to use the LPC level shift function as described [here](https://drolliblog.wordpress.com/2019/10/05/nxp-lpc804-ctimer-and-lvlshft/).
+The assignment `PIO0_15 <= PIO0_2;` will look like this:
+
+```
+PIO0_15 <= LVLSHFT_OUT0; LVLSHFT_IN0 <= PIO0_2;
+```
+ 
+The third case (routing between internal signals) can only be done in the LPC hardware 
+by using an unused GPIO port. "pluc" will start with the highest GPIO port 30. This means
+ 
+```
+PLU_CLKIN <= CLKOUT;
+```
+
+is internally replaced by 
+
+```
+PLU_CLKIN <= PIO0_30; PIO0_30 <= CLKOUT;
+```
+
+If `PIO0_30` is required for some other purpose, then use any other unused GPIO pin
+in the assignment:
+
+```
+PLU_CLKIN <= PIO0_2; PIO0_2 <= CLKOUT;
+```
+
 
 ### PLA
 
