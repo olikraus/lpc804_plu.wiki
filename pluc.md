@@ -169,6 +169,55 @@ same signal "COMP0_OUT_O" and "ACMP_O".
 
 ## Supported File Formats
 
+### BEX
+
+The `.bex` file contains a ";" sparated list of signal assignments. The left side is a signal name,
+the right side a Boolean expression how to calculate the signal value.
+
+It may look like this:
+```
+x <= a & !b;
+y <= x | c;
+```
+
+The following operators are allowed:
+
+| Operator | Description |
+|----------|----------|
+| `<=`| Assign an expression to a signal |
+| `&` | logical and operation | 
+| `|` | logical or operation | 
+| `!` | logical not operation | 
+
+Use the `#` char to introduce a comment until end of the current line (line comment):
+
+```
+# this is a comment
+x <= a & !b;
+```
+
+Parenthesis can be used to group and nest expressions:
+
+```
+y <= (a & !b) | c;
+```
+
+
+Signals are automatically created as soon as they appear on the left
+or right side of an expression. However as soon as the "pluc" synthesis process
+starts only signals available in the NXP LPC microcontroller are allowed.
+This means `PIO0_15 <= abc;` is not allowed, because `abc` is an unknown signal,
+however `PIO0_15 <= abc; abc <= !PIO0_2;` is valid, because `abc` can be resolved
+with a valid expression.
+
+Resolving unknown files will also work across multiple files: Unknown signals can be
+interoduced in a `.kiss` file, but are resolved in a `.bex` file (see the 
+[step up converter](https://github.com/olikraus/lpc804_plu/tree/master/lpc804/plu_step_up)
+as an example)
+
+
+
+
 ### PLA
 
  * Describes one or more Boolean functions
