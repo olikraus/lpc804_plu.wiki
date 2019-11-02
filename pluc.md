@@ -86,6 +86,20 @@ The generated C code includes the following steps:
 The C code can be included into any project and the PLU setup is done just by calling the
 function `plu()`.
 
+### State Machines
+
+"pluc" supports the synthesis of [finite state machines](https://en.wikipedia.org/wiki/Finite-state_machine).
+
+A state machine is a Boolean circuit with memory elements. The memory stores the
+current state of the Boolean circuit. 
+
+A often used example is a traffic light. It is always in a cirtain state (red or green) and
+may change the state due to time (change from red to green after some delay) 
+or event (change from red to green if a car approaches).
+
+"pluc" accepts a state machine specification in `.kiss` and `.bms` format (see below).
+
+
 ### pluc and the NXP PLU Configuration Tool
 
 There is an excellent [PLU configuration tool](https://community.nxp.com/docs/DOC-341656)
@@ -329,4 +343,57 @@ y = a & c
 
 More examples are available [here](https://github.com/olikraus/dgc/blob/master/examples/example.pla).
 
- 
+### BMS
+
+
+The `.bms` state machine description is a way to describe state machines.
+The `.bms` will focus on events, this means a `.bms` state machine will only change
+a state if there is a change on an input signal. It will stay in a state, if nothing changes. 
+The Boolean condition for staying in
+a state are generated automatically. The user does not need to take care on this
+(this is a difference to the `.kiss` specification).
+
+`.bms` (Burst Mode Specification) is described [here](http://www.cs.columbia.edu/~nowick/minimalist/node4.html).
+
+A `.bms` has two parts: A header and a list of transitions.
+
+The header are one or more lines with one of the following keywords:
+ * `name <state machine name>`
+ * `input <signal name> <default value>`
+ * `output <signal name> <default value>`
+
+`<state machine name>` can be provided, but is ignored by "pluc".
+
+`<signal name>` is a valid signal name, which will later appear in the list of transitions.
+The `<default value>` is either `0` or `1`.
+
+The reset state (the state where the state machine starts to work) will be derived
+based on the input and output default values.
+
+After the header, all possible transitions are listed, one per line.
+One transition has four parts:
+```
+<source state> <destination state> <condition> | <output change>
+```
+
+ * `<source state>`: The name of the source state.
+ * `<destination state>`: The name of the destination state.
+ * `<condition>`: One or more events. Events are either falling or rising edges on
+ input signals written as `signal_name+` or `signal_name-`. If multiple
+ events are provided, than all these events must happen.
+ * `<output change>`: Specifies whether the output should be high (`signal_name+`) or
+  low (`signal_name-`).
+
+A simple `.bms` file will look like this:
+```
+input x 0
+input y 0
+output z 0
+
+state_z0 state_z1 x+ y+ | z+
+state_z1 state_z0 x- y- | z-
+```
+
+### KISS
+
+t.b.d.
