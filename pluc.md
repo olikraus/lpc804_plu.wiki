@@ -397,6 +397,8 @@ state_z0 state_z1 x+ y+ | z+
 state_z1 state_z0 x- y- | z-
 ```
 
+See also: [https://drolliblog.wordpress.com/2019/10/12/state-machine-implementation-for-the-lpc804-plu/](https://drolliblog.wordpress.com/2019/10/12/state-machine-implementation-for-the-lpc804-plu/)
+
 ### KISS
 
 t.b.d.
