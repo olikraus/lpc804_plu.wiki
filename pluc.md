@@ -292,7 +292,7 @@ In the `.pla` format each line in the `.pla` file is either
  * a comment introduced by `#` or
  * contributes to the Boolean functions.
 
-Supported commands are:
+Supported `.pla` commands are:
  * `.i <number>`: Number of input variables. This command is optional: The number
 of input varliables is also derived from the list of input signals (`.ilb` command)
  * `.o <number>`: Number of output variables. This command is optional: The number
@@ -300,7 +300,7 @@ of output varliables is also derived from the list of output signals (`.ob` comm
  * `.ilb <name1> <name2> ...`: List of space separated input signal names
  * `.ob <name1> <name2> ...`: List of space separated output signal names
  
-Note: Each command (e.g. ".ilb" **must** be followed by a space (ASCII 32).
+Note: Each command (e.g. ".ilb") **must** start at the beginning of a line and **must** be followed by a space (ASCII 32).
 
 Each line of the Boolean functions has two parts:
  * The first part descibes a minterm (logical "and" connection of input signals),
