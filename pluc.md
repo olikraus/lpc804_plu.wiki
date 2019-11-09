@@ -337,11 +337,11 @@ More complex example:
 1-1  11
 ```
 
-The minterms of multiple lines for the Boolean functions are connected via logical "or" (`|`):
+Translated into `.bex` syntax this is the same as this assignment:
 
 ```
-x = (!a & b) | (a & c)
-y = a & c
+x <= (!a & b) | (a & c)
+y <= a & c
 ```
 
 More examples are available [here](https://github.com/olikraus/dgc/blob/master/examples/example.pla).
