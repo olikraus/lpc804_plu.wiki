@@ -101,7 +101,7 @@ or event (change from red to green if a car approaches).
 "pluc" accepts a state machine specification in `.kiss` and `.bms` format (see below).
 
 
-### pluc and the NXP PLU Configuration Tool
+### PLUC and the NXP PLU Configuration Tool
 
 There is an excellent [PLU configuration tool](https://community.nxp.com/docs/DOC-341656)
 available from NXP. Highlights include:
