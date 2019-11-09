@@ -302,7 +302,8 @@ of output varliables is also derived from the list of output signals (`.ob` comm
  
 Note: Each command (e.g. ".ilb") **must** start at the beginning of a line and **must** be followed by a space (ASCII 32).
 
-Each line of the Boolean functions has two parts:
+Each line which does not include a command, will descibe a "minterm" which contributes
+to one or more Boolean functions. The line has two parts:
  * The first part descibes a minterm (logical "and" connection of input signals),
  * the second part (separated by a space or pipe symbol) assignes the minterm to one ore more functions.
  
