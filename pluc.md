@@ -116,7 +116,7 @@ The focus of "pluc" is a little bit different:
 
  * "pluc" is a pure C program, it runs on Linux and Windows.
  * "pluc" is a commandline tool and can be integrated easily into any build tool chain.
- * Support for state machines, including state minimization and Boolean logic minimization.
+ * Support for state machines, including state minimization (`-mis` option) and Boolean logic minimization.
  * "pluc" knows the internal signal names for the LPC804 controller and automatically.
  generates code to connect those signals to the PLU subsystem.
  * The generated code will  setup GPIOs of the LPC804 as input and output, depending on the provided Boolean logic.
@@ -251,14 +251,15 @@ The `.bex` syntax can be used to specify routing between signals:
  "pluc" will use a LUT of the PLU to carry out the routing (if possible).
 
 It is also possible to use the LPC level shift function as described [here](https://drolliblog.wordpress.com/2019/10/05/nxp-lpc804-ctimer-and-lvlshft/).
-The assignment `PIO0_15 <= PIO0_2;` will look like this:
+The assignment `PIO0_15 <= PIO0_2;` will then look like this:
 
 ```
 PIO0_15 <= LVLSHFT_OUT0; LVLSHFT_IN0 <= PIO0_2;
 ```
  
 The third case (routing between internal signals) can only be done in the LPC hardware 
-by using an unused GPIO port. "pluc" will start with the highest GPIO port 30. This means
+by using an unused GPIO port. If not specified otherwise,
+then "pluc" will start with the highest GPIO port 30. This means
  
 ```
 PLU_CLKIN <= CLKOUT;
