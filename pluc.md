@@ -26,7 +26,7 @@ a Boolean logic or a state machine. This is where "pluc" (PLU compiler)  will he
 
  1. Read description of boolean logic and/or state machines
  2. Boolean logic syntheses, simplification and mapping on into the PLU subsystem
- 3. Write C code with all the required commands to setup the PLU subsystem in an NXP LPC804 microcontroller. 
+ 3. Generate C code with all the required commands to setup the PLU subsystem in an NXP LPC804 microcontroller. 
 
 ### pluc Example
 
@@ -37,7 +37,7 @@ This is a simple example for "pluc":
 ```
 
 The Boolean function (a simple "and" operation in this case) is provided directly as 
-part of the "pluc" arguments. "pluc" will output the setup code for the LPC804 PLU
+part of the "pluc" commandline arguments. "pluc" will output the setup code for the LPC804 PLU
 initialization:
 
 ```
@@ -79,12 +79,13 @@ void plu(void)
 The generated C code includes the following steps:
   
   1. Enable clock for all required LPC subsystems
-  2. Optionally perform a reset of these subsystems
+  2. Optionally perform a reset of these subsystems (see `-xrst` commandline option)
   3. Setup all the GPIOs used in the provided Boolean logic
   4. Setup PLU 
+  5. Configure PLU clock if required (`-clkdiv` and `-lposc` options)
   
 The C code can be included into any project and the PLU setup is done just by calling the
-function `plu()`.
+generated function `plu()` (see also `-fn` option).
 
 ### State Machines
 
