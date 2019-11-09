@@ -1,4 +1,13 @@
 
+[tocstart]: # (toc start)
+
+  * [PLU Synthesis Compiler](#plu-synthesis-compiler)
+    * [Overview](#overview)
+    * [Usage](#usage)
+    * [Supported File Formats](#supported-file-formats)
+
+[tocend]: # (toc end)
+
 # PLU Synthesis Compiler
 
 ## Overview
@@ -402,3 +411,5 @@ See also: [https://drolliblog.wordpress.com/2019/10/12/state-machine-implementat
 ### KISS
 
 t.b.d.
+
+
