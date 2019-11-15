@@ -5,7 +5,6 @@
     * [Overview](#overview)
     * [Usage](#usage)
     * [Supported File Formats](#supported-file-formats)
-  * [this is a comment](#this-is-a-comment)
 
 [tocend]: # (toc end)
 
@@ -217,8 +216,8 @@ The following operators are allowed:
 Use the `#` char to introduce a comment until end of the current line (line comment):
 
 ```
-# this is a comment
-x <= a & !b;
+ # this is a comment
+ x <= a & !b;
 ```
 
 Parenthesis can be used to group and nest expressions:
