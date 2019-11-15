@@ -5,6 +5,7 @@
     * [Overview](#overview)
     * [Usage](#usage)
     * [Supported File Formats](#supported-file-formats)
+  * [this is a comment](#this-is-a-comment)
 
 [tocend]: # (toc end)
 
@@ -410,6 +411,37 @@ See also: [https://drolliblog.wordpress.com/2019/10/12/state-machine-implementat
 
 ### KISS
 
-t.b.d.
+The `.kiss` state machine description specifies a state machines.
+`.kiss` can describe any state machine. The author is resposible to ensure that all
+transitions are applied. From this perspective, `.kiss` is more flexible than `.bms`
+but requires more attention.
 
+"KISS" file format descriptions can be found here:
+[http://www.ecs.umass.edu/ece/labs/vlsicad/ece667/links/espresso.5.html](http://www.ecs.umass.edu/ece/labs/vlsicad/ece667/links/espresso.5.html)
 
+An example project with a brief description of the KISS specification is here:
+[https://drolliblog.wordpress.com/2019/10/31/nxp-lpc804-plu-step-up-converter/](https://drolliblog.wordpress.com/2019/10/31/nxp-lpc804-plu-step-up-converter/)
+
+A `.kiss` file looks like this:
+```
+.ilb acomp
+.ob mosfet
+.r idle
+0 idle high 1
+0 high low 0
+0 low high 1
+1 high idle 0
+1 low idle 0
+1 idle idle 0
+```
+The header part of the `.kiss` file includes commands which start with a ".":
+ * “.ilb” command: Space separated list of input signals for the state machne
+ * “.ob” command: Space separated list of output signals
+ * “.r” command: The name of the inital state (reset state)
+
+Each line contains from left to right:
+  * Input codition in `.pla` format (see above)
+  * Source state
+  * Destinatio state
+  * Output values (also `.pla` format )
+  
