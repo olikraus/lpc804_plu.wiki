@@ -116,7 +116,7 @@ There is an excellent [PLU configuration tool](https://community.nxp.com/docs/DO
 available from NXP. Highlights include:
 
  * Graphical user interface
- * Interactive generatio of C code
+ * Interactive generation of C code
  * Timing analysis
  * Schematic entry for Boolean circuits.
 
@@ -126,7 +126,7 @@ The focus of "pluc" is a little bit different:
  * "pluc" is a pure C program, it runs on Linux and Windows.
  * "pluc" is a commandline tool and can be integrated easily into any build tool chain.
  * Support for state machines, including state minimization (`-mis` option) and Boolean logic minimization.
- * "pluc" knows the internal signal names for the LPC804 controller and automatically.
+ * "pluc" knows the internal signal names for the LPC804 controller and automatically
  generates code to connect those signals to the PLU subsystem.
  * The generated code will  setup GPIOs of the LPC804 as input and output, depending on the provided Boolean logic.
  
