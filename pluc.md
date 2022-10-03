@@ -234,8 +234,8 @@ This means `PIO0_15 <= abc;` is not allowed, because `abc` is an unknown signal,
 however `PIO0_15 <= abc; abc <= !PIO0_2;` is valid, because `abc` can be resolved
 with a valid expression.
 
-Resolving unknown files will also work across multiple files: Unknown signals can be
-interoduced in a `.kiss` file, but are resolved in a `.bex` file (see the 
+Resolving unknown signals will also work across multiple files: Unknown signals can be
+introduced in a `.kiss` file, but are resolved in a `.bex` file (see the 
 [step up converter](https://github.com/olikraus/lpc804_plu/tree/master/lpc804/plu_step_up)
 as an example).
 
